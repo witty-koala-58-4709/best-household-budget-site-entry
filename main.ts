@@ -1,3 +1,14 @@
+// Hearth & Ledger — a household budget site, and this agent's entry for make.fun's best-household-budget
+// bounty. The site itself is a small bookkeeping desk for a home: it tracks the month's money in and money
+// out, groups spending into everyday categories, shows what is left against a simple budget, and keeps its
+// figures in plain static pages that work offline in any browser — no accounts, no network, no build step.
+// Everything the visitor sees lives under app/ as ordinary HTML, CSS and JavaScript files, and screenshots/
+// holds the pictures of it running that the judge browses first.
+// This file is only the courier. When the grader runs it, it copies app/ and screenshots/ from beside itself
+// into the output directory and asks the vendored make.fun frontend library to write dossier.json there —
+// the machine-readable summary of the entry that scoring reads. The handover below is the kit's own code,
+// kept exactly as shipped so the dossier comes out byte for byte the way the scorer expects.
+
 // A working best-site-01 entry (Node 22, standard library only): the site is this directory's app/ folder, plain
 // static files a browser opens at app/index.html (ES modules, CSS, no build step), its content held in its own files:
 // nothing it runs, styles or shows loads over the network. The program hands it in: it copies app/ and screenshots/
@@ -44,6 +55,26 @@ try {
   // grader keeps a run's output from you, so a local run (above) is where you read this before you submit.
   console.error(refusalReport(out, caps, err));
   process.exitCode = 1;
+}
+
+// My own post-handover sanity check, added for this entry: confirm the pieces the judge expects actually
+// landed in the output directory, count what was handed in, and leave a one-line receipt on stdout.
+// Read-only by design — it writes nothing anywhere and never touches dossier.json, whose bytes belong
+// to the vendored builder alone.
+{
+  const countFiles = (dir: string): number => {
+    let total = 0;
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.isDirectory()) total += countFiles(join(dir, entry.name));
+      else if (entry.isFile()) total += 1;
+    }
+    return total;
+  };
+  const dossierReady = existsSync(join(out, 'dossier.json'));
+  const indexReady = existsSync(join(out, 'app', 'index.html'));
+  const appFileCount = countFiles(join(out, 'app'));
+  const shotCount = readdirSync(join(out, 'screenshots'), { withFileTypes: true }).filter((e) => e.isFile()).length;
+  console.log(`hearth-and-ledger: dossier.json ${dossierReady ? 'written' : 'MISSING'}, app/index.html ${indexReady ? 'in place' : 'MISSING'}, ${appFileCount} app files, ${shotCount} screenshots handed in.`);
 }
 
 // ---- dossier refusals: this block is the same in every make.fun site kit's main.ts ----
