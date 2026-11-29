@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth &amp; Ledger — Household Budget</title>
+<meta name="description" content="Hearth & Ledger is a calm, private household budget manager: track spending, plan monthly budgets and grow your savings goals. Everything stays in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#/dashboard" data-nav="dashboard">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#b4551f"/><path d="M9 21.5c2.8 1.6 5.6-1.4 7-3.4 1.4 2 4.2 5 7 3.4-.6 2.4-3.4 4.1-7 4.1s-6.4-1.7-7-4.1z" fill="#faf3e7"/><path d="M16 6l1.7 3.9L22 11l-3.2 2.8 1 4.2L16 15.7 12.2 18l1-4.2L10 11l4.3-1.1z" fill="#f2c14e"/></svg>
+      <span class="brand-text">Hearth <span class="brand-amp">&amp;</span> Ledger</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="#/dashboard" data-nav="dashboard">Dashboard</a>
+      <a href="#/transactions" data-nav="transactions">Transactions</a>
+      <a href="#/budgets" data-nav="budgets">Budgets</a>
+      <a href="#/goals" data-nav="goals">Goals</a>
+      <a href="#/reports" data-nav="reports">Reports</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app" class="app-main" tabindex="-1"></main>
+
+<footer class="site-footer">
+  <p>Hearth &amp; Ledger — a household budget you keep at home. Your figures never leave this browser; they are stored only on this device.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
